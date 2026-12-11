@@ -59,15 +59,23 @@
 
     <h2>3. Какие данные обрабатываются</h2>
     <ul>
-      <li><strong>Идентификатор устройства (Device ID):</strong> технический идентификатор терминала используется для активации и проверки лицензии.</li>
+      <li><strong>Идентификатор устройства (Device ID):</strong> обезличенный технический идентификатор (SHA-256 хэш) используется для активации и проверки лицензии (с автономным запасом до 7 календарных дней без интернета).</li>
       <li><strong>Товарные и складские данные:</strong> хранятся локально на устройстве (SQLite) и передаются исключительно на локальный сервер SmartPrice HUB / 1С самого клиента.</li>
       <li><strong>Демо-режим:</strong> работает полностью автономно на устройстве с демонстрационным каталогом товаров без передачи каких-либо персональных данных.</li>
     </ul>
 
-    <h2>4. Передача третьим лицам и реклама</h2>
+    <h2>4. Шифрование и защита данных</h2>
+    <ul>
+      <li><strong>Внешние сетевые запросы:</strong> все соединения с сервером лицензирования, проверкой обновлений и опциональными AI-сервисами защищены транспортным шифрованием <strong>HTTPS (TLS 1.2 / TLS 1.3)</strong>.</li>
+      <li><strong>Хранение ключей и авторизация ТСД:</strong> токены подключения на мобильном устройстве хранятся в защищённом хранилище <strong>Android Keystore (AES-256)</strong>; каждый терминал идентифицируется уникальным <strong>256-битным токеном (<code>X-Device-Token</code>)</strong>.</li>
+      <li><strong>Защита локального сервера SmartPrice HUB:</strong> пароли администратора хешируются алгоритмом <strong>scrypt</strong> с уникальной солью, локальный кэш лицензии защищён криптографической подписью <strong>HMAC-SHA256</strong>, а веб-панель по умолчанию ограничена интерфейсом <code>localhost</code>.</li>
+      <li><strong>Изолированный локальный обмен:</strong> номенклатура, цены и документы передаются напрямую между ТСД, SmartPrice HUB и 1С внутри локальной сети (LAN/Wi-Fi) магазина и не загружаются на внешние серверы.</li>
+    </ul>
+
+    <h2>5. Передача третьим лицам и реклама</h2>
     <p>Приложение не содержит сторонней рекламы, не продаёт и не передаёт пользовательские данные третьим лицам или маркетинговым сетям.</p>
 
-    <h2>5. Удаление данных и контакты</h2>
+    <h2>6. Удаление данных и контакты</h2>
     <p>Локальные данные приложения полностью удаляются при очистке данных или удалении приложения с устройства. По вопросам конфиденциальности и удаления регистрационной записи лицензии устройства обращайтесь к разработчику: <strong>LongLife (Smart Price)</strong>, WhatsApp / тел.: <code>+7 707 394 49 11</code>.</p>
 
     <hr>
@@ -90,15 +98,23 @@
 
     <h2>3. Data Handling</h2>
     <ul>
-      <li><strong>Technical Device Identifier:</strong> used strictly for license activation and validation.</li>
+      <li><strong>Technical Device Identifier:</strong> anonymized SHA-256 hardware identifier used strictly for license activation and validation (up to 7 calendar days offline grace period).</li>
       <li><strong>Store Inventory Data:</strong> stored locally on the device (SQLite) and synced only with the customer's local server.</li>
       <li><strong>Demo Mode:</strong> operates completely offline with built-in sample store data and does not collect or transmit personal data.</li>
     </ul>
 
-    <h2>4. Third-Party Sharing &amp; Advertising</h2>
+    <h2>4. Encryption &amp; Data Security</h2>
+    <ul>
+      <li><strong>In-Transit Encryption:</strong> all cloud communications (license checks, app updates, optional AI analytics) are encrypted using <strong>HTTPS (TLS 1.2 / TLS 1.3)</strong>.</li>
+      <li><strong>On-Device Credential Protection:</strong> device authentication tokens are stored in <strong>Android Keystore (AES-256)</strong>, and terminals authenticate to SmartPrice HUB with unique <strong>256-bit tokens (<code>X-Device-Token</code>)</strong>.</li>
+      <li><strong>SmartPrice HUB Protection:</strong> admin passwords are hashed using <strong>scrypt</strong> with per-install salts, offline license cache records are signed with <strong>HMAC-SHA256</strong>, and the admin web console defaults to <code>localhost</code>-only access.</li>
+      <li><strong>Isolated Local Sync:</strong> catalog, pricing, and store documents travel exclusively inside the customer's local LAN/Wi-Fi between TSD devices, SmartPrice HUB, and 1C.</li>
+    </ul>
+
+    <h2>5. Third-Party Sharing &amp; Advertising</h2>
     <p>Smart Price contains no third-party ads and does not sell or share user data with third parties.</p>
 
-    <h2>5. Data Deletion &amp; Contact</h2>
+    <h2>6. Data Deletion &amp; Contact</h2>
     <p>All local data is removed when clearing app storage or uninstalling the app. To request removal of a device license record or ask privacy questions, contact the developer: <strong>LongLife (Smart Price)</strong>, WhatsApp / Phone: <code>+7 707 394 49 11</code>.</p>
   </main>
 </body>
